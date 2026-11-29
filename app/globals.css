@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: Pretendard;
+  src: url("/fonts/PretendardVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --breakpoint-xs: 23rem;
+  --font-sans: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --color-ink: #272637;
+  --color-muted: #646373;
+  --color-primary: #694bc1;
+  --color-primary-hover: #5337a4;
+  --color-lavender: #efeafa;
+  --color-section-tint: #ede9fa;
+  --color-line: #e5e3eb;
+  --color-error: #9d283b;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink break-keep;
+    line-height: 1.65;
+    letter-spacing: 0.005em;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply tracking-[-0.012em] font-bold;
+  }
+  h2 {
+    @apply mt-3 mb-4 text-[clamp(29px,3vw,42px)] leading-[1.38] text-balance;
+  }
+  h3 {
+    @apply text-[21px] leading-[1.45];
+  }
+  a:hover,
+  summary:hover {
+    @apply text-primary;
+  }
+  button,
+  label,
+  summary {
+    @apply cursor-pointer;
+  }
+  a,
+  button,
+  summary {
+    @apply touch-manipulation;
+  }
+  button:active {
+    @apply translate-y-px;
+  }
+  :focus-visible {
+    outline: 3px solid #4a3295;
+    outline-offset: 4px;
+  }
+  input {
+    @apply accent-primary;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .wrap {
+    @apply mx-auto w-[calc(100%-128px)] max-w-[1152px] max-lg:w-[calc(100%-80px)] max-sm:w-[calc(100%-48px)];
+  }
+  .section-space {
+    padding-block: clamp(72px, 9vw, 124px);
+  }
+  .split {
+    @apply grid grid-cols-[1fr_1.1fr] gap-12 max-md:gap-5 max-sm:grid-cols-1;
+  }
+  .kicker {
+    @apply text-[13px] font-[750] tracking-[0.035em] text-primary;
+  }
+  .sub {
+    @apply leading-[1.7] text-muted;
+  }
+  .button {
+    @apply inline-flex min-h-[54px] items-center justify-center gap-4 rounded-xl bg-primary px-[23px] font-bold text-white transition-colors duration-150 hover:bg-primary-hover hover:text-white active:translate-y-px;
+  }
+  .text-link {
+    @apply flex items-center gap-2 font-[650];
+  }
+  .field-control {
+    @apply w-full min-w-0 rounded-lg border border-[#aaa4b6] bg-white p-[11px] text-ink aria-invalid:border-error;
+  }
+  .field-error {
+    @apply mb-1.5 text-sm text-error;
+  }
 }
