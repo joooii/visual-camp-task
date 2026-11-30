@@ -30,10 +30,10 @@ export function Membership() {
 
         <ScrollReveal className="mx-auto mt-9 max-w-204">
           <div className="grid gap-4 sm:grid-cols-2">
-            {plans.map((plan) => (
+            {plans.map((plan, index) => (
               <div
                 key={plan.period}
-                className="group flex min-h-80 flex-col rounded-2xl border border-gray-200 bg-white p-5 first:border-primary/40 sm:min-h-88 sm:p-7"
+                className="flex min-h-80 flex-col rounded-2xl border border-primary/25 bg-white p-5 sm:min-h-88 sm:p-7"
               >
                 <h3>{plan.name}</h3>
                 <p className="sub mt-2 text-sm">{plan.description}</p>
@@ -55,7 +55,11 @@ export function Membership() {
                   href={appStoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-12 w-full items-center justify-center rounded-xl border border-primary/40 bg-white font-semibold text-primary transition-colors hover:bg-primary/5 group-first:bg-primary group-first:text-white group-first:hover:bg-primary/90 mt-6"
+                  className={`mt-6 w-full ${
+                    index === 0
+                      ? "button"
+                      : "flex min-h-12 items-center justify-center rounded-xl border border-primary/40 bg-white font-semibold text-primary transition-colors hover:bg-primary/5"
+                  }`}
                 >
                   {plan.name} 시작하기
                 </a>
