@@ -1,3 +1,5 @@
+import { ScrollReveal } from "./ScrollReveal";
+
 const questions = [
   {
     question: "천지문은 어떤 서비스인가요?",
@@ -17,7 +19,7 @@ const questions = [
   {
     question: "학교나 학원에서 천지문을 이용하려면 어디로 문의하면 되나요?",
     answer:
-      "수업 활용이나 단체 도입을 원하시면 비주얼캠프(cheonjimun@visual.camp)로 문의해 주세요.",
+      "수업 활용이나 단체 도입을 원하시면 비주얼캠프(development@visual.camp)로 문의해 주세요.",
   },
 ];
 
@@ -25,12 +27,12 @@ export function Faq() {
   return (
     <section id="faq" className="section-space">
       <div className="wrap">
-        <div data-reveal>
+        <ScrollReveal>
           <p className="kicker">FAQ</p>
           <h2>자주 묻는 질문</h2>
-        </div>
+        </ScrollReveal>
 
-        <div className="divide-y divide-line border-y border-line">
+        <ScrollReveal className="divide-y divide-line border-y border-line">
           {questions.map(({ question, answer }) => (
             <div
               key={question}
@@ -40,7 +42,7 @@ export function Faq() {
               <p className="text-[15px] leading-relaxed text-muted">{answer}</p>
             </div>
           ))}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
