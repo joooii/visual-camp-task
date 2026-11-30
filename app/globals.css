@@ -19,20 +19,6 @@
   --color-section-tint: #ede9fa;
   --color-line: #e5e3eb;
   --color-error: #9d283b;
-
-  --animate-reading-ratio: reading-ratio 1.2s ease-in-out forwards;
-
-  @keyframes reading-ratio {
-    0% {
-      width: 50%;
-    }
-    60% {
-      width: 70%;
-    }
-    100% {
-      width: 69%;
-    }
-  }
 }
 
 @layer base {

@@ -1,4 +1,4 @@
-import { CheckCircle, Clock, Lightbulb, RotateCcw, Timer } from "lucide-react";
+import { CheckCircle, Clock, RotateCcw, Timer } from "lucide-react";
 import { EventLink } from "./EventLink";
 import { ReadingChart } from "./ReadingChart";
 import { ScrollReveal } from "./ScrollReveal";
@@ -33,8 +33,9 @@ export function LearningResult() {
             끝나지 않아요.
           </h2>
           <p className="sub mb-6 max-w-md">
-            얼마나 오래 읽었는지, 어디를 다시 읽었는지. 학습을 마치면 나의 읽기
-            습관을 한눈에 확인할 수 있어요.
+            얼마나 오래 읽었는지, 어디를 다시 읽었는지 학습 결과를 통해 나의
+            읽기 습관을 돌아보세요. <br />더 자세한 분석은 학습 리포트에서
+            확인할 수 있어요.
           </p>
           <EventLink />
         </ScrollReveal>
@@ -43,7 +44,7 @@ export function LearningResult() {
           <div className="flex items-center justify-between gap-2">
             <h3>한 지문의 학습 결과</h3>
             <span className="flex shrink-0 items-center gap-1 text-xs font-medium text-[#39876E]">
-              <CheckCircle size={14} />
+              <CheckCircle size={14} aria-hidden="true" />
               학습 완료
             </span>
           </div>
@@ -70,17 +71,6 @@ export function LearningResult() {
           <div className="my-6 border-t border-line" />
 
           <ReadingChart />
-
-          <div className="my-6 border-t border-line" />
-
-          <div className="mt-5 flex items-start gap-2 rounded-xl bg-[#EDF6F3] p-3 text-sm text-[#39876E]">
-            <Lightbulb
-              size={18}
-              className="mt-0.5 shrink-0"
-              aria-hidden="true"
-            />
-            <p>빠르게 훑었어요. 근거 문장에서 한 번 멈춰 봐요.</p>
-          </div>
 
           <p className="mt-5 text-xs text-muted">
             실제 앱의 학습 결과를 바탕으로 구성한 예시입니다.
