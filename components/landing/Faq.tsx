@@ -1,4 +1,4 @@
-import { ScrollReveal } from "./ScrollReveal";
+import { ScrollReveal } from "@/components/common/ScrollReveal";
 
 const questions = [
   {

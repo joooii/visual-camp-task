@@ -1,5 +1,5 @@
+import { appStoreUrl, storeUrl } from "@/lib/store-url";
 import { CheckCircle } from "lucide-react";
-import { appStoreUrl, storeUrl } from "../../lib/store-url";
 
 interface ApplicationSuccessProps {
   email: string;

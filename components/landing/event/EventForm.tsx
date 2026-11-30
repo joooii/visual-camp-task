@@ -3,15 +3,15 @@
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { applyEvent } from "../../lib/applyEvent";
+import { applyEvent } from "@/lib/applyEvent";
 import {
   type ApplicationResult,
   type EventApplication,
   applicationSchema,
   emailLimit,
-} from "../../lib/event-application";
-import { ApplicationSuccess } from "./ApplicationSuccess";
-import { Icon } from "./Icon";
+} from "@/lib/event-application";
+import { Icon } from "@/components/common/Icon";
+import { ApplicationSuccess } from "@/components/landing/event/ApplicationSuccess";
 
 export default function EventForm() {
   const [application, setApplication] = useState<ApplicationResult | null>(

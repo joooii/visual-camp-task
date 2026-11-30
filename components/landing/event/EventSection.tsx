@@ -1,6 +1,6 @@
+import { ScrollReveal } from "@/components/common/ScrollReveal";
+import EventForm from "@/components/landing/event/EventForm";
 import { CheckCircle } from "lucide-react";
-import EventForm from "./EventForm";
-import { ScrollReveal } from "./ScrollReveal";
 
 const reportContents = [
   "문단별 시선 체류 시간",

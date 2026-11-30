@@ -1,5 +1,5 @@
 import { appStoreUrl } from "@/lib/store-url";
-import { ScrollReveal } from "./ScrollReveal";
+import { ScrollReveal } from "@/components/common/ScrollReveal";
 
 const plans = [
   {

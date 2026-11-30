@@ -1,7 +1,7 @@
+import { EventLink } from "@/components/common/EventLink";
+import { ScrollReveal } from "@/components/common/ScrollReveal";
+import { ReadingChart } from "@/components/landing/learning-result/ReadingChart";
 import { CheckCircle, Clock, RotateCcw, Timer } from "lucide-react";
-import { EventLink } from "./EventLink";
-import { ReadingChart } from "./ReadingChart";
-import { ScrollReveal } from "./ScrollReveal";
 
 const metrics = [
   {

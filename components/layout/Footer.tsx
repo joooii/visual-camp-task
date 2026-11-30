@@ -1,4 +1,4 @@
-import { Brand } from "./Brand";
+import { Brand } from "@/components/layout/Brand";
 
 export function Footer() {
   return (

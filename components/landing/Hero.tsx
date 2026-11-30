@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { EventLink } from "./EventLink";
-import { Icon } from "./Icon";
+import { EventLink } from "@/components/common/EventLink";
+import { Icon } from "@/components/common/Icon";
 
 export function Hero() {
   return (

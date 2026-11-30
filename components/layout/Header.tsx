@@ -1,6 +1,6 @@
 import { appStoreUrl, storeUrl } from "@/lib/store-url";
-import { Icon } from "./Icon";
-import { Brand } from "./Brand";
+import { Icon } from "@/components/common/Icon";
+import { Brand } from "@/components/layout/Brand";
 
 const stores = [
   { name: "App Store", url: appStoreUrl, icon: "appStore" },

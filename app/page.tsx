@@ -1,13 +1,13 @@
-import { EventSection } from "@/components/landing/EventSection";
 import { Faq } from "@/components/landing/Faq";
 import { Features } from "@/components/landing/Features";
-import { Footer } from "@/components/landing/Footer";
-import { Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
-import { LandingMain } from "@/components/landing/LandingMain";
-import { LearningResult } from "@/components/landing/LearningResult";
 import { Membership } from "@/components/landing/Membership";
 import { ReadingBenefits } from "@/components/landing/ReadingBenefits";
+import { EventSection } from "@/components/landing/event/EventSection";
+import { LearningResult } from "@/components/landing/learning-result/LearningResult";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { LandingMain } from "@/components/layout/LandingMain";
 
 export default function Home() {
   return (
