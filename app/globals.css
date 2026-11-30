@@ -88,7 +88,7 @@
     @apply leading-[1.7] text-muted;
   }
   .button {
-    @apply inline-flex min-h-[54px] items-center justify-center gap-4 rounded-xl bg-primary px-[23px] font-bold text-white transition-colors duration-150 hover:bg-primary-hover hover:text-white active:translate-y-px;
+    @apply inline-flex min-h-[54px] items-center justify-center gap-4 rounded-xl bg-primary px-[23px] font-bold text-white transition-colors duration-200 hover:bg-primary-hover hover:text-white active:translate-y-px;
   }
   .text-link {
     @apply flex items-center gap-2 font-[650];
