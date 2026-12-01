@@ -88,7 +88,6 @@ export function Features() {
                     width={item.subImage.width}
                     height={item.subImage.height}
                     sizes="(min-width: 1024px) 240px, 50vw"
-                    quality={90}
                     className={`h-auto rounded-lg shadow-md shadow-black/15 ${item.subImage.className}`}
                     alt={item.subImage.alt}
                   />
