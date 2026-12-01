@@ -40,7 +40,17 @@ export default function EventForm() {
         return;
       }
 
-      const fieldErrors = result.error.fields;
+      const { code, fields: fieldErrors } = result.error;
+
+      if (code !== "VALIDATION_ERROR") {
+        setError("root", {
+          message:
+            code === "INTERNAL_ERROR"
+              ? "지금은 신청을 완료할 수 없어요. 잠시 후 다시 시도해 주세요."
+              : "신청 정보를 처리하지 못했어요. 다시 시도해 주세요.",
+        });
+        return;
+      }
 
       if (fieldErrors?.email) {
         setError("email", { message: fieldErrors.email });

@@ -3,7 +3,37 @@ import { z } from "zod";
 import { applicationSchema } from "@/lib/event-application";
 
 export async function POST(request: Request) {
-  const body: unknown = await request.json().catch(() => null);
+  const contentType = request.headers
+    .get("content-type")
+    ?.split(";")[0]
+    .trim()
+    .toLowerCase();
+  if (contentType !== "application/json") {
+    return Response.json(
+      {
+        ok: false,
+        error: {
+          code: "UNSUPPORTED_MEDIA_TYPE",
+          message: "JSON 형식으로 요청해 주세요.",
+        },
+      },
+      { status: 415 },
+    );
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json(
+      {
+        ok: false,
+        error: { code: "INVALID_JSON", message: "JSON 내용을 확인해 주세요." },
+      },
+      { status: 400 },
+    );
+  }
+
   const result = applicationSchema.safeParse(body);
 
   if (!result.success) {
@@ -39,9 +69,12 @@ export async function POST(request: Request) {
     return Response.json(
       {
         ok: false,
-        error: { code: "EMAIL_SEND_ERROR" },
+        error: {
+          code: "INTERNAL_ERROR",
+          message: "신청을 처리하지 못했습니다. 다시 시도해 주세요.",
+        },
       },
-      { status: 502 },
+      { status: 500 },
     );
   }
 }

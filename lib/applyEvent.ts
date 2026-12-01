@@ -1,10 +1,15 @@
 import { z } from "zod";
 import { type EventApplication, successSchema } from "@/lib/event-application";
 
-const validationFailureSchema = z.object({
+const applicationFailureSchema = z.object({
   ok: z.literal(false),
   error: z.object({
-    code: z.literal("VALIDATION_ERROR"),
+    code: z.enum([
+      "VALIDATION_ERROR",
+      "INVALID_JSON",
+      "UNSUPPORTED_MEDIA_TYPE",
+      "INTERNAL_ERROR",
+    ]),
     fields: z
       .object({
         email: z.string().optional(),
@@ -25,9 +30,5 @@ export async function applyEvent(values: EventApplication) {
 
   if (response.ok) return successSchema.parse(body);
 
-  if (response.status === 400) {
-    return validationFailureSchema.parse(body);
-  }
-
-  throw new Error("이벤트 신청 요청 실패");
+  return applicationFailureSchema.parse(body);
 }
