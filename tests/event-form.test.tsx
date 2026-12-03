@@ -25,7 +25,6 @@ const successResponse = () =>
     data: {
       applicationId: "1cc305b9-8257-49d0-a116-bcb77efb5359",
       email: "student@example.com",
-      simulated: true,
     },
   });
 

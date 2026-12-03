@@ -62,7 +62,6 @@ export async function POST(request: Request) {
       data: {
         applicationId: randomUUID(),
         email,
-        simulated: true,
       },
     });
   } catch {

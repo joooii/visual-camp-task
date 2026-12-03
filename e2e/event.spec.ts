@@ -22,7 +22,7 @@ test("히어로 CTA에서 상세 학습 리포트 신청을 완료한다", async
   ).toBeVisible();
   await expect(completion.getByText(email)).toBeVisible();
   await expect(
-    completion.getByText(/실제 이메일은 발송되지 않습니다/),
+    completion.getByText("이 페이지에서는 리포트 이메일이 발송되지 않아요."),
   ).toBeVisible();
   await expect(
     completion.getByRole("link", { name: "Google Play" }),

@@ -18,7 +18,7 @@ const request = (body: string, type = "application/json; charset=UTF-8") =>
 
 describe("POST /api/events/apply", () => {
   // 정상 신청
-  it("신청에 성공하면 앞뒤 공백을 제거한 이메일과 모의 신청 결과를 반환한다", async () => {
+  it("신청에 성공하면 신청 ID와 앞뒤 공백을 제거한 이메일을 반환한다", async () => {
     const response = await POST(request(JSON.stringify(valid)));
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
@@ -28,7 +28,6 @@ describe("POST /api/events/apply", () => {
           /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i,
         ),
         email: "student@example.com",
-        simulated: true,
       },
     });
   });

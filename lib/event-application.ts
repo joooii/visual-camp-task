@@ -21,7 +21,6 @@ export const successSchema = z.object({
   data: z.object({
     applicationId: z.uuid(),
     email: z.string(),
-    simulated: z.boolean(),
   }),
 });
 
@@ -30,5 +29,4 @@ export type EventApplication = z.infer<typeof applicationSchema>;
 export interface ApplicationResult {
   applicationId: string;
   email: string;
-  simulated: boolean;
 }

@@ -75,12 +75,7 @@ export default function EventForm() {
   return (
     <div className="rounded-[20px] bg-white p-5 sm:p-8">
       <div role="status">
-        {application && (
-          <ApplicationSuccess
-            email={application.email}
-            simulated={application.simulated}
-          />
-        )}
+        {application && <ApplicationSuccess email={application.email} />}
       </div>
 
       {!application && (
@@ -126,8 +121,7 @@ export default function EventForm() {
 
             <div className="rounded-lg bg-section-tint p-3 text-xs leading-relaxed text-muted">
               이메일은 리포트 발송을 위한 목적으로만 사용하며, 별도의
-              데이터베이스에 저장하지 않습니다. 테스트 환경에서는 실제 이메일이
-              발송되지 않습니다.
+              데이터베이스에 저장하지 않습니다.
             </div>
 
             <div className="grid gap-2">

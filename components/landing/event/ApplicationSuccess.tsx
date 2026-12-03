@@ -1,15 +1,11 @@
 import { appStoreUrl, storeUrl } from "@/lib/store-url";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, SquareArrowUpRightExit } from "lucide-react";
 
 interface ApplicationSuccessProps {
   email: string;
-  simulated: boolean;
 }
 
-export function ApplicationSuccess({
-  email,
-  simulated,
-}: ApplicationSuccessProps) {
+export function ApplicationSuccess({ email }: ApplicationSuccessProps) {
   return (
     <div className="text-center">
       <CheckCircle
@@ -23,9 +19,7 @@ export function ApplicationSuccess({
       <p className="mt-3 font-semibold wrap-anywhere text-primary">{email}</p>
 
       <p className="sub mt-2 text-sm">
-        {simulated
-          ? "테스트 신청이 완료됐어요. 실제 이메일은 발송되지 않습니다."
-          : "신청하신 학습 리포트의 발송을 요청했어요. 메일함을 확인해 주세요."}
+        신청하신 학습 리포트의 발송을 요청했어요. 메일함을 확인해 주세요.
       </p>
 
       <div className="my-6 border-t border-line" />
@@ -37,11 +31,21 @@ export function ApplicationSuccess({
       </p>
 
       <div className="mt-5 grid gap-2 sm:grid-cols-2">
-        <a href={appStoreUrl} className="button">
+        <a href={appStoreUrl} className="button gap-3">
+          <SquareArrowUpRightExit
+            size={18}
+            strokeWidth={2.5}
+            aria-hidden="true"
+          />
           App Store
         </a>
 
-        <a href={storeUrl} className="button">
+        <a href={storeUrl} className="button gap-3">
+          <SquareArrowUpRightExit
+            size={18}
+            strokeWidth={2.5}
+            aria-hidden="true"
+          />
           Google Play
         </a>
       </div>

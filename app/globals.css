@@ -38,18 +38,15 @@
   h3 {
     @apply text-[21px] leading-[1.45];
   }
-  a:hover,
-  summary:hover {
+  a:hover {
     @apply text-primary;
   }
   button,
-  label,
-  summary {
+  label {
     @apply cursor-pointer;
   }
   a,
-  button,
-  summary {
+  button {
     @apply touch-manipulation;
   }
   button:active {
@@ -58,9 +55,6 @@
   :focus-visible {
     outline: 3px solid #4a3295;
     outline-offset: 4px;
-  }
-  input {
-    @apply accent-primary;
   }
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -90,9 +84,6 @@
   }
   .button {
     @apply inline-flex min-h-[54px] items-center justify-center gap-4 rounded-xl bg-primary px-[23px] font-bold text-white transition-colors duration-200 hover:bg-primary-hover hover:text-white active:translate-y-px;
-  }
-  .text-link {
-    @apply flex items-center gap-2 font-[650];
   }
   .field-control {
     @apply w-full min-w-0 rounded-lg border border-[#aaa4b6] bg-white p-[11px] text-ink aria-invalid:border-error;
