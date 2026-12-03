@@ -13,18 +13,14 @@ export function Hero() {
     <section id="hero">
       <div className="wrap grid min-h-[calc(100svh-75px)] grid-cols-[1.02fr_1fr] items-center gap-8 py-[42px] max-lg:gap-5 max-sm:min-h-[calc(100svh-63px)] max-sm:justify-center max-md:grid-cols-2 max-sm:flex max-sm:flex-col max-sm:items-stretch max-sm:gap-[26px] max-sm:pt-[38px] max-sm:pb-6">
         <div>
-          <p className="kicker flex items-center gap-[9px]">
-            <span className="size-2 rounded-full bg-primary" />
-            수능 국어 비문학에서 늘 시간이 부족한 수험생에게
-          </p>
-          <h1 className="mt-5 mb-6 text-[clamp(36px,4vw,60px)] leading-[1.42] font-extrabold max-sm:mt-4 max-sm:mb-5 max-sm:text-[clamp(28px,8.3vw,48px)]">
+          <h1 className="mb-6 text-[clamp(36px,4vw,60px)] leading-[1.42] font-extrabold max-sm:mb-5 max-sm:text-[clamp(28px,8.3vw,48px)]">
             정답 너머,
             <br />
             <em className="text-primary not-italic">읽는 습관</em>을 발견하다.
           </h1>
           <p className="sub text-lg leading-[1.7] max-md:text-[16px]">
             어디에 머물고, 어디를 훑었는지 <br />
-            천지문에서 시선추적으로 내 읽기 습관을 확인해 보세요.
+            천지문의 시선추적으로 비문학 읽기 습관을 확인해 보세요.
           </p>
           <div className="mt-[34px] flex max-sm:mt-6">
             <EventLink />
