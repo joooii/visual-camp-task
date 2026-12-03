@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 비주얼캠프 - 천지문 랜딩페이지 과제 테스트
 
-## Getting Started
+- **서비스 링크**: https://visual-camp-task.vercel.app/
 
-First, run the development server:
+## 기획 의도
+
+- **타깃** — 서비스를 실제 사용하는 대상인 국어 비문학을 공부하는 중1~고3 학생을 타깃으로 설정했습니다. 어느 문단에서 시간이 오래 걸렸는지, 정답의 근거를 어디서 놓쳤는지 궁금한 학생을 떠올렸습니다.
+
+- **톤** — 중, 고등학생이 부담 없이 읽을 수 있도록 친근하고 차분한 분위기로 구성했습니다.
+  - **말투** — “어디에 머물고, 어디를 훑었는지”처럼 학생이 지문을 읽으면서 겪는 상황을 짧은 '해요체'로 표현했습니다.
+
+  - **디자인** — 흰색과 연보라색을 번갈아 쓰고 섹션 사이에 여백을 두어, 모바일에서도 내용을 한 덩어리씩 읽을 수 있게 했습니다.
+
+### 주요 결정과 이유
+
+- **첫 화면에 앱 소개와 이벤트 신청 버튼을 함께 배치** — 페이지를 더 내려보기 전에 어떤 앱인지, 어디서 신청할 수 있는지 알 수 있게 했습니다.
+
+- **학습 결과 미리보기** — 읽기 시간, 되돌아 읽기 비율, 문단별 시선 체류 비중을 랜딩페이지에서 바로 확인할 수 있게 했습니다.
+
+- **상세 리포트 신청 이벤트** — 앱 설치 전에 학습 결과를 더 자세히 살펴볼 수 있도록, 지문과 문제에 머문 시선 비중, 학습 피드백, 문제별 정답 근거까지 담은 예시 리포트를 이메일로 받아보는 이벤트를 기획했습니다.
+
+- **신청은 이메일과 동의만 입력** — 입력에 드는 시간을 줄였고, 실패해도 작성한 내용을 유지해 다시 신청할 수 있게 했습니다.
+
+- **헤더, 이벤트 신청 완료 화면에 스토어 링크 배치** — 앱을 바로 설치하고 싶은 사람과 신청을 마친 사람 모두 원하는 시점에 앱으로 이동할 수 있게 했습니다.
+
+## 이벤트 신청 API
+
+- **요청** — `POST /api/events/apply`에 `application/json`으로 이메일과 개인정보 동의 여부를 전달합니다.
+- **검증** — 폼과 서버가 같은 Zod 스키마를 사용합니다.
+  - `email`은 앞뒤 공백을 제거하고 형식과 길이(최대 254자)를 확인합니다.
+  - `consent`는 `true`여야 합니다.
+
+    ```json
+    {
+      "email": "student@example.com",
+      "consent": true
+    }
+    ```
+
+### 응답
+
+- **`200`** — `ok: true`와 `data`에 신청 ID(`applicationId`, UUID), 정리된 이메일(`email`)을 반환합니다.
+- **`400 INVALID_JSON`** — 요청 본문을 JSON으로 읽을 수 없습니다.
+- **`400 VALIDATION_ERROR`** — 이메일이나 동의 값이 유효하지 않습니다. 해당 필드 아래에 오류를 표시합니다.
+- **`415 UNSUPPORTED_MEDIA_TYPE`** — Content-Type이 없거나 JSON 형식이 아닙니다.
+- **`500 INTERNAL_ERROR`** — 처리 중 예기치 않은 오류가 발생했습니다. 폼 하단에 재시도 안내를 표시합니다.
+
+### 구현 범위
+
+- 신청 검증부터 완료 화면 표시까지 구현했습니다. 신청 정보는 저장하지 않으며 실제 메일은 발송하지 않습니다.
+- 발송용으로 기획한 자료는 앱의 상세 학습 리포트 예시 이미지입니다.
+
+  <img src="./.github/event-result-example.webp" alt="천지문 상세 학습 리포트 예시" width="280">
+
+## CI/CD
+
+- **CI — GitHub Actions**
+  - `main`에 푸시하거나 `main` 대상 PR을 열거나 업데이트하면 실행합니다.
+  - Node.js 22에서 `npm ci` → ESLint → 타입 검사 → Vitest(API, 폼) → 프로덕션 빌드 순으로 확인합니다.
+- **CD — Vercel**
+  - GitHub 저장소를 Vercel에 연결하고 프로덕션 브랜치를 `main`으로 설정하면, `main`에 푸시할 때 자동 배포가 시작됩니다.
+
+## 폴더 구조
+
+```text
+├── .github/workflows/        # GitHub Actions CI 설정
+├── app/
+│   └── api/events/apply/     # 이벤트 신청 API
+├── components/
+│   ├── common/               # 공통 UI
+│   ├── layout/               # 헤더, 푸터 등 페이지 공통 요소
+│   └── landing/              # 랜딩페이지 섹션
+│       ├── event/            # 신청 폼, 완료 화면
+│       └── learning-result/  # 학습 결과 예시 화면
+├── hooks/
+├── lib/                      # 신청 API 호출, 검증 스키마, 공통 유틸리티
+├── public/                   # 폰트, 이미지
+├── tests/                    # API, 폼 테스트
+└── e2e/                      # 브라우저 테스트
+```
+
+## 실행 방법
+
+Node.js 22 환경에서 별도 환경 변수 없이 실행할 수 있습니다.
+
+### 의존성 설치
+
+```bash
+npm install
+```
+
+### 실행
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+실행 후 [localhost:3000](http://localhost:3000)에 접속합니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 테스트 실행
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# API, 폼 테스트 (Vitest)
+npm test
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# E2E 테스트 (Playwright)
+npx playwright install chromium # 최초 실행 시에만
+npm run test:e2e
+```
