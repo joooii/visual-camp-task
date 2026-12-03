@@ -1,10 +1,10 @@
-import { appStoreUrl, storeUrl } from "@/lib/store-url";
-import { Icon } from "@/components/common/Icon";
+import Image from "next/image";
+import { appStoreUrl, googlePlayUrl } from "@/lib/store-url";
 import { Brand } from "@/components/layout/Brand";
 
 const stores = [
-  { name: "App Store", url: appStoreUrl, icon: "appStore" },
-  { name: "Google Play", url: storeUrl, icon: "googlePlay" },
+  { name: "App Store", url: appStoreUrl, icon: "/images/app-store.svg" },
+  { name: "Google Play", url: googlePlayUrl, icon: "/images/google-play.svg" },
 ] as const;
 
 export function Header() {
@@ -21,7 +21,7 @@ export function Header() {
               title={name}
               className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-white transition-colors hover:border-primary active:bg-lavender"
             >
-              <Icon name={icon} size={24} />
+              <Image src={icon} width={24} height={24} alt="" />
             </a>
           ))}
         </nav>

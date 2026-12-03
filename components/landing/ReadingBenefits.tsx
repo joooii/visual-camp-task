@@ -45,7 +45,6 @@ export function ReadingBenefits() {
       <div className="wrap mt-10 flex flex-col gap-20 sm:mt-14 sm:gap-16">
         {benefits.map((item, index) => (
           <ScrollReveal
-            as="div"
             key={item.label}
             className="grid items-center gap-6 sm:grid-cols-2 sm:gap-12"
           >
@@ -74,6 +73,7 @@ export function ReadingBenefits() {
                 src={`/images/${item.image}.webp`}
                 width={800}
                 height={item.height}
+                sizes="auto, 400px"
                 alt={item.alt}
               />
             </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { Icon } from "@/components/common/Icon";
+import { ArrowRight } from "lucide-react";
 
 function scrollToEvent(event: MouseEvent<HTMLAnchorElement>) {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -24,7 +24,7 @@ export function EventLink() {
       href="#event"
       onClick={scrollToEvent}
     >
-      읽기 습관 진단 체험 신청하기 <Icon name="arrow" />
+      읽기 습관 진단 체험 신청하기 <ArrowRight size={20} strokeWidth={1.7} aria-hidden="true" />
     </a>
   );
 }

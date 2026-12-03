@@ -26,7 +26,12 @@ export function ScrollToTopButton() {
         isVisible ? "opacity-100" : "invisible translate-y-2 opacity-0"
       }`}
     >
-      <ArrowUp size={20} strokeWidth={2.5} aria-hidden="true" />
+      <ArrowUp
+        size={20}
+        strokeWidth={2.5}
+        aria-hidden="true"
+        className="stroke-primary"
+      />
     </button>
   );
 }

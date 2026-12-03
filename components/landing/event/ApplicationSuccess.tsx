@@ -1,4 +1,4 @@
-import { appStoreUrl, storeUrl } from "@/lib/store-url";
+import { appStoreUrl, googlePlayUrl } from "@/lib/store-url";
 import { CheckCircle, SquareArrowUpRightExit } from "lucide-react";
 
 interface ApplicationSuccessProps {
@@ -40,7 +40,7 @@ export function ApplicationSuccess({ email }: ApplicationSuccessProps) {
           App Store
         </a>
 
-        <a href={storeUrl} className="button gap-3">
+        <a href={googlePlayUrl} className="button gap-3">
           <SquareArrowUpRightExit
             size={18}
             strokeWidth={2.5}

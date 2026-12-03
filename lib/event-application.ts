@@ -1,7 +1,6 @@
 import { z } from "zod";
 
 export const emailLimit = 254;
-export const fields = ["email", "consent"] as const;
 
 export const applicationSchema = z.object({
   email: z
@@ -26,7 +25,4 @@ export const successSchema = z.object({
 
 export type EventApplication = z.infer<typeof applicationSchema>;
 
-export interface ApplicationResult {
-  applicationId: string;
-  email: string;
-}
+export type ApplicationResult = z.infer<typeof successSchema>["data"];

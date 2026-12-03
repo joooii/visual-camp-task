@@ -1,6 +1,12 @@
 import Image from "next/image";
 import { EventLink } from "@/components/common/EventLink";
-import { Icon } from "@/components/common/Icon";
+import { Eye } from "lucide-react";
+
+const paragraphTimes = [
+  { paragraph: 1, seconds: 8, widthPercent: 32 },
+  { paragraph: 2, seconds: 17, widthPercent: 68 },
+  { paragraph: 3, seconds: 4, widthPercent: 18 },
+];
 
 export function Hero() {
   return (
@@ -20,7 +26,7 @@ export function Hero() {
             어디에 머물고, 어디를 훑었는지 <br />
             천지문에서 시선추적으로 내 읽기 습관을 확인해 보세요.
           </p>
-          <div className="mt-[34px] flex items-center gap-[22px] max-md:flex-col max-md:items-start max-md:gap-4 max-sm:mt-6 max-sm:flex-row max-sm:flex-wrap max-sm:items-center max-xs:gap-3">
+          <div className="mt-[34px] flex max-sm:mt-6">
             <EventLink />
           </div>
         </div>
@@ -35,33 +41,34 @@ export function Hero() {
               src="/images/main.webp"
               width={590}
               height={1279}
+              sizes="(min-width: 64rem) 204px, (min-width: 48rem) 185px, (min-width: 40rem) 156px, 147px"
               alt="천지문 홈 화면의 오늘의 지문과 주간 학습 기록"
               loading="eager"
             />
           </div>
           <div className="absolute bottom-[47px] left-[5%] w-[190px] rounded-2xl border border-[#e2dced] bg-white px-[19px] py-[17px] shadow-[0_6px_18px_#46306a12] max-lg:left-[4%] max-lg:w-[159px] max-lg:p-[14px] max-md:bottom-[25px] max-md:w-[138px] max-sm:bottom-[30px] max-sm:left-[7%] max-sm:w-[150px] max-xs:left-[3%]">
             <div className="flex items-center gap-[7px] text-[11px] font-bold text-primary">
-              <Icon name="eye" size={17} />
+              <Eye size={17} strokeWidth={1.7} aria-hidden="true" />
               시선 분석 예시
             </div>
             <strong className="mt-2 mb-[11px] block text-[17px]">
               문단별 체류 시간
             </strong>
             <div>
-              {[32, 68, 18].map((n, i) => (
+              {paragraphTimes.map(({ paragraph, seconds, widthPercent }) => (
                 <div
-                  key={n}
+                  key={paragraph}
                   className="my-[5px] flex items-center gap-[7px] text-[10px] text-muted"
                 >
-                  <span>{i + 1}문단</span>
+                  <span>{paragraph}문단</span>
                   <i className="h-[5px] flex-1 rounded bg-lavender">
                     <b
                       className="block h-full rounded bg-[#967ddd]"
-                      style={{ width: n + "%" }}
+                      style={{ width: `${widthPercent}%` }}
                     />
                   </i>
                   <small className="w-[21px] text-right">
-                    {[8, 17, 4][i]}초
+                    {seconds}초
                   </small>
                 </div>
               ))}
