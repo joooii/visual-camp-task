@@ -43,7 +43,7 @@ export function LearningResult() {
         <ScrollReveal className="rounded-2xl border border-line bg-white p-5 shadow-md shadow-black/5 sm:p-8">
           <div className="flex items-center justify-between gap-2">
             <h3>한 지문의 학습 결과</h3>
-            <span className="flex shrink-0 items-center gap-1 text-xs font-medium text-[#39876E]">
+            <span className="flex shrink-0 items-center gap-1 text-xs font-medium text-mint-ink">
               <CheckCircle size={14} aria-hidden="true" />
               학습 완료
             </span>
@@ -63,7 +63,7 @@ export function LearningResult() {
             ))}
           </dl>
 
-          <div className="flex items-center gap-2 rounded-xl bg-[#EDF6F3] p-3 text-sm font-medium text-[#39876E]">
+          <div className="flex items-center gap-2 rounded-xl bg-mint p-3 text-sm font-medium text-mint-ink">
             <Timer size={18} aria-hidden="true" />
             제한시간 내 풀이 완료
           </div>

@@ -21,7 +21,7 @@ const benefits = [
     width: 1179,
     height: 597,
     tone: "bg-[#DDF2E9]",
-    labelColor: "bg-[#EDF6F3] text-[#39876E]",
+    labelColor: "bg-mint text-mint-ink",
     alt: "시선 고정 시간과 읽기 속도에 대한 피드백",
   },
   {
