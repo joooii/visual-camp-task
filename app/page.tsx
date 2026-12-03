@@ -8,6 +8,7 @@ import { LearningResult } from "@/components/landing/learning-result/LearningRes
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { LandingMain } from "@/components/layout/LandingMain";
+import { ScrollToTopButton } from "@/components/layout/ScrollToTopButton";
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
         <EventSection />
       </LandingMain>
       <Footer />
+      <ScrollToTopButton />
     </div>
   );
 }
