@@ -4,9 +4,7 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
   },
-  experimental: {
-    agentFeedback: true,
-  },
+  agentRules: false,
   cacheComponents: true,
   partialPrefetching: true,
 };
