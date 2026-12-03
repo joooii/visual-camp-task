@@ -11,7 +11,6 @@ import {
   emailLimit,
 } from "@/lib/event-application";
 import { ApplicationSuccess } from "@/components/landing/event/ApplicationSuccess";
-import { ArrowRight } from "lucide-react";
 
 export default function EventForm() {
   const [application, setApplication] = useState<ApplicationResult | null>(
@@ -163,7 +162,6 @@ export default function EventForm() {
             disabled={isSubmitting}
           >
             {isSubmitting ? "신청 중…" : "상세 리포트 받아보기"}
-            <ArrowRight size={20} strokeWidth={1.7} aria-hidden="true" />
           </button>
         </form>
       )}
