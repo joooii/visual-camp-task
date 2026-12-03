@@ -7,7 +7,8 @@ const benefits = [
     title: "오래 머문 문단을 찾아요",
     text: "시간이 부족했다면, 어느 문단에서 오래 멈췄는지 확인해 보세요.",
     image: "report-para",
-    height: 808,
+    width: 1179,
+    height: 945,
     tone: "bg-lavender",
     labelColor: "bg-lavender text-primary",
     alt: "문단별 체류 시간과 비율을 표시한 학습 결과",
@@ -17,7 +18,8 @@ const benefits = [
     title: "빠르게 훑은 흔적을 살펴요",
     text: "시선이 멈춘 횟수와 시간을 보고 다음 지문에서 읽는 속도를 조절해요.",
     image: "report-gaze",
-    height: 401,
+    width: 1179,
+    height: 597,
     tone: "bg-[#DDF2E9]",
     labelColor: "bg-[#EDF6F3] text-[#39876E]",
     alt: "시선 고정 시간과 읽기 속도에 대한 피드백",
@@ -27,7 +29,8 @@ const benefits = [
     title: "정답의 근거를 찾아요",
     text: "문제를 푼 뒤 정답의 근거가 되는 문단을 내가 실제로 읽었는지 확인해 보세요.",
     image: "report-answer",
-    height: 446,
+    width: 1015,
+    height: 955,
     tone: "bg-[#F5E8CC]",
     labelColor: "bg-[#F8F4EB] text-[#B28B43]",
     alt: "근거가 있는 문단과 읽음 상태가 표시된 해설",
@@ -71,7 +74,7 @@ export function ReadingBenefits() {
               <Image
                 className="relative h-auto w-full max-w-[400px] rounded-xl shadow-md shadow-black/5"
                 src={`/images/${item.image}.webp`}
-                width={800}
+                width={item.width}
                 height={item.height}
                 sizes="auto, 400px"
                 alt={item.alt}
