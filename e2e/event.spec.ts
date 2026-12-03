@@ -4,7 +4,7 @@ test("히어로 CTA에서 상세 학습 리포트 신청을 완료한다", async
   await page.goto("/");
   const initialUrl = page.url();
   await page
-    .locator("#intro")
+    .locator("#hero")
     .getByRole("link", { name: "읽기 습관 진단 체험 신청하기" })
     .click();
   await expect(page.locator("#event")).toBeFocused();
@@ -22,7 +22,9 @@ test("히어로 CTA에서 상세 학습 리포트 신청을 완료한다", async
   ).toBeVisible();
   await expect(completion.getByText(email)).toBeVisible();
   await expect(
-    completion.getByText("이 페이지에서는 리포트 이메일이 발송되지 않아요."),
+    completion.getByText(
+      "신청하신 학습 리포트의 발송을 요청했어요. 메일함을 확인해 주세요.",
+    ),
   ).toBeVisible();
   await expect(
     completion.getByRole("link", { name: "Google Play" }),

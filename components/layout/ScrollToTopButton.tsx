@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { scrollToTop } from "@/lib/scrollToTop";
 import { ArrowUp } from "lucide-react";
 
 export function ScrollToTopButton() {
@@ -15,14 +16,6 @@ export function ScrollToTopButton() {
     window.addEventListener("scroll", updateVisibility, { passive: true });
     return () => window.removeEventListener("scroll", updateVisibility);
   }, []);
-
-  function scrollToTop() {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
-  }
 
   return (
     <button

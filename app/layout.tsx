@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { ScrollToTopButton } from "@/components/layout/ScrollToTopButton";
 export const metadata: Metadata = {
   title: "천지문 | 시선으로 발견하는 나의 읽기 습관",
   description:
@@ -11,7 +14,14 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ko">
-      <body>{children}</body>
+      <body>
+        <div id="top">
+          <Header />
+          {children}
+          <Footer />
+          <ScrollToTopButton />
+        </div>
+      </body>
     </html>
   );
 }

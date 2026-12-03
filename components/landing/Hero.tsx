@@ -4,7 +4,7 @@ import { Icon } from "@/components/common/Icon";
 
 export function Hero() {
   return (
-    <section id="intro">
+    <section id="hero">
       <div className="wrap grid min-h-[calc(100svh-75px)] grid-cols-[1.02fr_1fr] items-center gap-8 py-[42px] max-lg:gap-5 max-sm:min-h-[calc(100svh-63px)] max-sm:justify-center max-md:grid-cols-2 max-sm:flex max-sm:flex-col max-sm:items-stretch max-sm:gap-[26px] max-sm:pt-[38px] max-sm:pb-6">
         <div>
           <p className="kicker flex items-center gap-[9px]">
